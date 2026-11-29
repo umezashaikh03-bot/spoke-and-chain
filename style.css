@@ -1,0 +1,58 @@
+:root{--ink:#0A2530;--teal:#0F5C6E;--sky:#BFEFFA;--sun:#FF9F1C;--paper:#F6FAFB;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 1.0625rem/1.6 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,.logo{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 .5rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:9}
+.top{display:flex;align-items:center;justify-content:space-between;padding:1rem clamp(1rem,5vw,4rem);position:sticky;top:0;background:var(--paper);z-index:5;border-bottom:1px solid #d5e5ea}
+.logo{font-weight:800;font-size:1.4rem;text-decoration:none}
+nav{display:flex;gap:1.5rem;align-items:center}
+nav a{text-decoration:none;font-weight:500}
+nav .cta,.btn{background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-weight:700;border:0;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn{background:var(--sun);color:var(--ink)}
+nav .cta:hover,.btn:hover{filter:brightness(1.1)}
+.menu-btn{display:none;background:none;border:2px solid var(--ink);border-radius:999px;padding:.4rem 1rem;font:inherit;font-weight:700;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center;padding:clamp(2rem,6vw,5rem) clamp(1rem,5vw,4rem);background:var(--sky)}
+h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800;margin:.5rem 0 1rem}
+.lead{max-width:34rem;font-size:1.2rem}
+.status{display:inline-block;margin:0;padding:.3rem .9rem;border-radius:999px;background:#fff;font-weight:700;font-size:.95rem}
+.status::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#999;margin-right:.5rem}
+.status.open::before{background:#1a9b5a}
+.bike{width:100%;height:auto}
+.bike circle,.bike path{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.wheel path{stroke-width:2}
+.bike .frame{stroke:var(--teal)}.bike .crank{fill:var(--sun);stroke:var(--ink);stroke-width:4}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin 1.8s cubic-bezier(.1,.7,.2,1) both}
+@keyframes spin{from{transform:rotate(-540deg)}to{transform:none}}
+.band,.process,.book{padding:clamp(2.5rem,6vw,5rem) clamp(1rem,5vw,4rem)}
+.band{max-width:60rem}
+.note{color:var(--teal);font-size:.95rem;margin:0 0 1.5rem}
+details{border-top:2px solid var(--ink);padding:1rem 0}
+details:last-child{border-bottom:2px solid var(--ink)}
+summary{display:flex;justify-content:space-between;gap:1rem;font-weight:700;font-size:1.25rem;cursor:pointer;list-style:none}
+summary span{font-weight:500;color:var(--teal)}
+details p{margin:.5rem 0 0;max-width:40rem}
+.process{background:var(--ink);color:#fff}
+.process ol{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding:0;margin:2rem 0 0;list-style:none;counter-reset:s}
+.process li{counter-increment:s;border-top:3px solid var(--sun);padding-top:1rem}
+.process li::before{content:counter(s);display:block;font:800 2.4rem "Bricolage Grotesque",sans-serif;color:var(--sun)}
+.book{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem}
+form{display:grid;gap:.4rem}
+label{font-weight:700;margin-top:.6rem}
+input,select,textarea{font:inherit;padding:.75rem 1rem;border:2px solid var(--ink);border-radius:var(--r);background:#fff;width:100%}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#c0261f}
+.err{color:#c0261f;margin:0;min-height:1.2rem;font-size:.95rem}
+form .btn{margin-top:1rem;justify-self:start}
+.ok{font-weight:700;color:#0d7a45;margin:.5rem 0 0}
+footer{padding:2rem clamp(1rem,5vw,4rem);background:var(--ink);color:#cfe4ea;font-size:.95rem}
+footer p{margin:0}
+@media(max-width:760px){
+ .menu-btn{display:block}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;background:var(--paper);padding:1rem;border-bottom:1px solid #d5e5ea}
+ nav.open{display:flex}
+ .hero,.book,.process ol{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.wheel{animation:none}html{scroll-behavior:auto}}
